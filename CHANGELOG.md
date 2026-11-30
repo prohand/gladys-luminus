@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - First version of the Luminus integration, created from the Gladys JavaScript template.
@@ -30,4 +32,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo weather example and their tests, manifest entries and documentation.
 
-[Unreleased]: https://github.com/prohand/gladys-luminus/commits/main
+[Unreleased]: https://github.com/prohand/gladys-luminus/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-luminus/releases/tag/v1.1.0

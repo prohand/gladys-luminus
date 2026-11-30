@@ -8,8 +8,8 @@
     "de": "Luminus-Energiepreise in Gladys: dynamischer Stundentarif, Fest- und variable Verträge.",
     "es": "Precios de Luminus en Gladys: tarifa dinámica por horas, contratos fijos y variables."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-luminus:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-luminus:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-luminus/main/cover.png",
   "categories": ["energy"],
@@ -63,7 +63,12 @@
     {
       "key": "password",
       "type": "secret",
-      "label": { "en": "Password", "fr": "Mot de passe", "de": "Passwort", "es": "Contraseña" },
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
       "required": true
     },
     {
@@ -199,7 +204,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         },
         {
           "key": "level",
@@ -213,7 +223,12 @@
           "options": [
             {
               "value": "negative",
-              "label": { "en": "Negative", "fr": "Négatif", "de": "Negativ", "es": "Negativo" }
+              "label": {
+                "en": "Negative",
+                "fr": "Négatif",
+                "de": "Negativ",
+                "es": "Negativo"
+              }
             },
             {
               "value": "low",
@@ -226,7 +241,12 @@
             },
             {
               "value": "normal",
-              "label": { "en": "Normal", "fr": "Normal", "de": "Normal", "es": "Normal" }
+              "label": {
+                "en": "Normal",
+                "fr": "Normal",
+                "de": "Normal",
+                "es": "Normal"
+              }
             },
             {
               "value": "high",
@@ -292,7 +312,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
@@ -357,14 +382,24 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
           "key": "product",
           "type": "string",
-          "label": { "en": "Product", "fr": "Produit", "de": "Produkt", "es": "Producto" }
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
         },
         {
           "key": "price",
@@ -448,7 +483,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          },
           "required": true
         }
       ],
@@ -525,7 +565,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          },
           "required": true
         },
         {
@@ -618,7 +663,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          },
           "required": false
         }
       ],
