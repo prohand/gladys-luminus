@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f8a22"/>
+      <stop offset="1" stop-color="#1f5a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="690" cy="60" r="180" fill="#ffffff" opacity="0.05"/>
+  <circle cx="90" cy="500" r="140" fill="#ffffff" opacity="0.05"/>
+
+  <!-- Pictogram: a bolt in a disc, above hourly price bars -->
+  <circle cx="400" cy="150" r="82" fill="#ffffff"/>
+  <path d="M414 92 L366 160 L398 160 L382 212 L436 138 L402 138 L420 92 Z" fill="#509e2f"/>
+
+  <g fill="#ffffff">
+    <rect x="232" y="292" width="22" height="40" rx="4" opacity="0.55"/>
+    <rect x="262" y="276" width="22" height="56" rx="4" opacity="0.55"/>
+    <rect x="292" y="300" width="22" height="32" rx="4" opacity="0.55"/>
+    <rect x="322" y="314" width="22" height="18" rx="4" fill="#c8f08f"/>
+    <rect x="352" y="318" width="22" height="14" rx="4" fill="#c8f08f"/>
+    <rect x="382" y="306" width="22" height="26" rx="4" opacity="0.55"/>
+    <rect x="412" y="288" width="22" height="44" rx="4" opacity="0.55"/>
+    <rect x="442" y="266" width="22" height="66" rx="4" opacity="0.55"/>
+    <rect x="472" y="258" width="22" height="74" rx="4" opacity="0.55"/>
+    <rect x="502" y="280" width="22" height="52" rx="4" opacity="0.55"/>
+    <rect x="532" y="296" width="22" height="36" rx="4" opacity="0.55"/>
+  </g>
+  <rect x="222" y="336" width="342" height="3" rx="1.5" fill="#ffffff" opacity="0.8"/>
+
+  <text x="400" y="430" text-anchor="middle" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Luminus</text>
+  <text x="400" y="482" text-anchor="middle" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="26" fill="#e3f5d3">Hourly and contract energy prices · Gladys</text>
+</svg>

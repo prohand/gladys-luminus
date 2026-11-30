@@ -3,177 +3,626 @@
   "type": "device",
   "name": "Luminus",
   "description": {
-    "en": "Contrat dynamique (prix horaires) + contrats fixes/variables, consommation du compte",
-    "fr": "Intégration Luminus pour Gladys Assistant.",
-    "de": "Luminus-Integration für Gladys Assistant.",
-    "es": "Integración de Luminus para Gladys Assistant."
+    "en": "Luminus energy prices in Gladys: hourly dynamic tariff, fixed and variable contracts.",
+    "fr": "Prix Luminus dans Gladys : tarif dynamique heure par heure, contrats fixes et variables.",
+    "de": "Luminus-Energiepreise in Gladys: dynamischer Stundentarif, Fest- und variable Verträge.",
+    "es": "Precios de Luminus en Gladys: tarifa dinámica por horas, contratos fijos y variables."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-luminus:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-luminus/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["BE"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your My Luminus account",
+        "fr": "Votre compte My Luminus",
+        "de": "Ihr My-Luminus-Konto",
+        "es": "Su cuenta My Luminus"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the e-mail address and the password you use on the My Luminus customer area. The integration reads the meters (EAN) of the account and the prices of their contracts; a dynamic contract also gets its hourly prices.",
+        "fr": "Saisissez l’adresse e-mail et le mot de passe de votre espace client My Luminus. L’intégration lit les compteurs (EAN) du compte et les prix de leurs contrats ; un contrat dynamique reçoit aussi ses prix heure par heure.",
+        "de": "Geben Sie die E-Mail-Adresse und das Passwort Ihres My-Luminus-Kundenbereichs ein. Die Integration liest die Zähler (EAN) des Kontos und die Preise ihrer Verträge; ein dynamischer Vertrag erhält auch seine Stundenpreise.",
+        "es": "Introduzca el correo electrónico y la contraseña de su área de cliente My Luminus. La integración lee los contadores (EAN) de la cuenta y los precios de sus contratos; un contrato dinámico recibe también sus precios por horas."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.luminus.be/myluminus/",
+          "label": {
+            "en": "My Luminus customer area",
+            "fr": "Espace client My Luminus",
+            "de": "My-Luminus-Kundenbereich",
+            "es": "Área de cliente My Luminus"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail address",
+        "fr": "Adresse e-mail",
+        "de": "E-Mail-Adresse",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.be",
+        "de": "z. B. name@beispiel.be",
+        "es": "p. ej. nombre@ejemplo.be"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "key": "password",
+      "type": "secret",
+      "label": { "en": "Password", "fr": "Mot de passe", "de": "Passwort", "es": "Contraseña" },
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "contract",
+      "type": "section",
+      "label": {
+        "en": "Electricity contract",
+        "fr": "Contrat d’électricité",
+        "de": "Stromvertrag",
+        "es": "Contrato de electricidad"
+      },
+      "description": {
+        "en": "A dynamic contract follows the hourly Belgian day-ahead price (Belpex). It is detected from the product name; force it here if needed. Fixed and variable contracts keep the rate of the month.",
+        "fr": "Un contrat dynamique suit le prix belge day-ahead heure par heure (Belpex). Il est reconnu au nom du produit ; forcez-le ici au besoin. Les contrats fixes et variables gardent le tarif du mois.",
+        "de": "Ein dynamischer Vertrag folgt dem stündlichen belgischen Day-Ahead-Preis (Belpex). Er wird am Produktnamen erkannt; erzwingen Sie ihn hier bei Bedarf. Fest- und variable Verträge behalten den Monatstarif.",
+        "es": "Un contrato dinámico sigue el precio belga del mercado diario hora a hora (Belpex). Se detecta por el nombre del producto; fuércelo aquí si hace falta. Los contratos fijos y variables mantienen la tarifa del mes."
+      }
+    },
+    {
+      "key": "electricity_contract",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Electricity pricing",
+        "fr": "Tarification de l’électricité",
+        "de": "Strompreisberechnung",
+        "es": "Tarificación de la electricidad"
+      },
       "required": false,
-      "default": "celsius",
+      "default": "auto",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic (from the product)",
+            "fr": "Automatique (selon le produit)",
+            "de": "Automatisch (nach Produkt)",
+            "es": "Automática (según el producto)"
+          }
+        },
+        {
+          "value": "dynamic",
+          "label": {
+            "en": "Dynamic (hourly prices)",
+            "fr": "Dynamique (prix horaires)",
+            "de": "Dynamisch (Stundenpreise)",
+            "es": "Dinámica (precios por hora)"
+          }
+        },
+        {
+          "value": "standard",
+          "label": {
+            "en": "Fixed or variable",
+            "fr": "Fixe ou variable",
+            "de": "Fest oder variabel",
+            "es": "Fija o variable"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "dynamic_formula",
+      "type": "string",
+      "label": {
+        "en": "Dynamic formula (optional)",
+        "fr": "Formule dynamique (facultative)",
+        "de": "Dynamische Formel (optional)",
+        "es": "Fórmula dinámica (opcional)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Only if My Luminus gives no formula: the one of your price sheet, in €/kWh excluding VAT, applied to the hourly Belpex price in €/MWh.",
+        "fr": "Seulement si My Luminus ne donne pas de formule : celle de votre fiche tarifaire, en €/kWh hors TVA, appliquée au prix Belpex horaire en €/MWh.",
+        "de": "Nur wenn My Luminus keine Formel liefert: die Ihres Preisblatts, in €/kWh ohne MwSt., angewandt auf den stündlichen Belpex-Preis in €/MWh.",
+        "es": "Solo si My Luminus no da fórmula: la de su ficha de precios, en €/kWh sin IVA, aplicada al precio Belpex horario en €/MWh."
+      },
+      "placeholder": {
+        "en": "e.g. 0.00102 x Belpex + 0.0145",
+        "fr": "ex. 0.00102 x Belpex + 0.0145",
+        "de": "z. B. 0.00102 x Belpex + 0.0145",
+        "es": "p. ej. 0.00102 x Belpex + 0.0145"
+      },
+      "required": false
+    },
+    {
+      "key": "refresh_hours",
+      "type": "number",
+      "label": {
+        "en": "Contract refresh (hours)",
+        "fr": "Relecture des contrats (heures)",
+        "de": "Vertragsaktualisierung (Stunden)",
+        "es": "Relectura de contratos (horas)"
+      },
+      "description": {
+        "en": "Hours between two reads of the contracts on My Luminus. Hourly prices follow the market on their own.",
+        "fr": "Heures entre deux lectures des contrats sur My Luminus. Les prix horaires suivent le marché d’eux-mêmes.",
+        "de": "Stunden zwischen zwei Abrufen der Verträge bei My Luminus. Die Stundenpreise folgen dem Markt von selbst.",
+        "es": "Horas entre dos lecturas de los contratos en My Luminus. Los precios por hora siguen el mercado por sí solos."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 6,
+      "min": 1,
+      "max": 24
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_hour_started",
+      "label": {
+        "en": "New hourly price",
+        "fr": "Nouveau prix horaire",
+        "de": "Neuer Stundenpreis",
+        "es": "Nuevo precio horario"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new hour begins on a dynamic contract, with its price and its level within the day.",
+        "fr": "Une nouvelle heure commence sur un contrat dynamique, avec son prix et son niveau dans la journée.",
+        "de": "Eine neue Stunde beginnt bei einem dynamischen Vertrag, mit ihrem Preis und ihrem Niveau im Tag.",
+        "es": "Empieza una nueva hora en un contrato dinámico, con su precio y su nivel en el día."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
         },
         {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "negative",
+              "label": { "en": "Negative", "fr": "Négatif", "de": "Negativ", "es": "Negativo" }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low (cheapest third)",
+                "fr": "Bas (tiers le moins cher)",
+                "de": "Niedrig (günstigstes Drittel)",
+                "es": "Bajo (tercio más barato)"
+              }
+            },
+            {
+              "value": "normal",
+              "label": { "en": "Normal", "fr": "Normal", "de": "Normal", "es": "Normal" }
+            },
+            {
+              "value": "high",
+              "label": {
+                "en": "High (dearest third)",
+                "fr": "Élevé (tiers le plus cher)",
+                "de": "Hoch (teuerstes Drittel)",
+                "es": "Alto (tercio más caro)"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (€/kWh)",
+            "fr": "Prix (€/kWh)",
+            "de": "Preis (€/kWh)",
+            "es": "Precio (€/kWh)"
+          }
+        },
+        {
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price (€/kWh)",
+            "fr": "Prix de l’heure suivante (€/kWh)",
+            "de": "Preis der nächsten Stunde (€/kWh)",
+            "es": "Precio de la próxima hora (€/kWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tomorrow_prices_published",
+      "label": {
+        "en": "Tomorrow's prices published",
+        "fr": "Prix de demain publiés",
+        "de": "Preise für morgen veröffentlicht",
+        "es": "Precios de mañana publicados"
+      },
+      "description": {
+        "en": "The hourly prices of the next day are known (around 13:00), for a dynamic contract.",
+        "fr": "Les prix horaires du lendemain sont connus (vers 13 h), pour un contrat dynamique.",
+        "de": "Die Stundenpreise des nächsten Tages sind bekannt (gegen 13 Uhr), für einen dynamischen Vertrag.",
+        "es": "Se conocen los precios por hora del día siguiente (hacia las 13:00), para un contrato dinámico."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "min_price",
+          "type": "number",
+          "label": {
+            "en": "Lowest price (€/kWh)",
+            "fr": "Prix le plus bas (€/kWh)",
+            "de": "Niedrigster Preis (€/kWh)",
+            "es": "Precio más bajo (€/kWh)"
+          }
+        },
+        {
+          "key": "max_price",
+          "type": "number",
+          "label": {
+            "en": "Highest price (€/kWh)",
+            "fr": "Prix le plus haut (€/kWh)",
+            "de": "Höchster Preis (€/kWh)",
+            "es": "Precio más alto (€/kWh)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price (€/kWh)",
+            "fr": "Prix moyen (€/kWh)",
+            "de": "Durchschnittspreis (€/kWh)",
+            "es": "Precio medio (€/kWh)"
+          }
+        },
+        {
+          "key": "cheapest_hour",
+          "type": "string",
+          "label": {
+            "en": "Cheapest hour (HH:MM)",
+            "fr": "Heure la moins chère (HH:MM)",
+            "de": "Günstigste Stunde (HH:MM)",
+            "es": "Hora más barata (HH:MM)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contract_prices_changed",
+      "label": {
+        "en": "Contract prices changed",
+        "fr": "Prix du contrat modifiés",
+        "de": "Vertragspreise geändert",
+        "es": "Precios del contrato modificados"
+      },
+      "description": {
+        "en": "The rates of a fixed or variable contract changed on My Luminus (new month, new product).",
+        "fr": "Les tarifs d’un contrat fixe ou variable ont changé sur My Luminus (nouveau mois, nouveau produit).",
+        "de": "Die Tarife eines festen oder variablen Vertrags haben sich bei My Luminus geändert (neuer Monat, neues Produkt).",
+        "es": "Las tarifas de un contrato fijo o variable cambiaron en My Luminus (nuevo mes, nuevo producto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "product",
+          "type": "string",
+          "label": { "en": "Product", "fr": "Produit", "de": "Produkt", "es": "Producto" }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "New price (€/kWh)",
+            "fr": "Nouveau prix (€/kWh)",
+            "de": "Neuer Preis (€/kWh)",
+            "es": "Nuevo precio (€/kWh)"
+          }
+        },
+        {
+          "key": "previous_price",
+          "type": "number",
+          "label": {
+            "en": "Previous price (€/kWh)",
+            "fr": "Prix précédent (€/kWh)",
+            "de": "Vorheriger Preis (€/kWh)",
+            "es": "Precio anterior (€/kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh Luminus prices",
+        "fr": "Actualiser les prix Luminus",
+        "de": "Luminus-Preise aktualisieren",
+        "es": "Actualizar los precios de Luminus"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the contracts on My Luminus and the hourly market prices again now.",
+        "fr": "Relit maintenant les contrats sur My Luminus et les prix horaires du marché.",
+        "de": "Liest die Verträge bei My Luminus und die stündlichen Marktpreise jetzt neu.",
+        "es": "Vuelve a leer ahora los contratos en My Luminus y los precios horarios del mercado."
+      },
+      "timeout_seconds": 90,
+      "outputs": [
+        {
+          "key": "meters",
+          "type": "number",
+          "label": {
+            "en": "Meters read",
+            "fr": "Compteurs lus",
+            "de": "Gelesene Zähler",
+            "es": "Contadores leídos"
+          }
+        },
+        {
+          "key": "dynamic_meters",
+          "type": "number",
+          "label": {
+            "en": "Meters on a dynamic contract",
+            "fr": "Compteurs en contrat dynamique",
+            "de": "Zähler mit dynamischem Vertrag",
+            "es": "Contadores con contrato dinámico"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_current_price",
+      "label": {
+        "en": "Get the current price",
+        "fr": "Lire le prix actuel",
+        "de": "Aktuellen Preis abrufen",
+        "es": "Obtener el precio actual"
+      },
+      "description": {
+        "en": "Price of a meter right now, its level within the day and the next hour's price.",
+        "fr": "Prix d’un compteur en ce moment, son niveau dans la journée et le prix de l’heure suivante.",
+        "de": "Preis eines Zählers in diesem Moment, sein Niveau im Tag und der Preis der nächsten Stunde.",
+        "es": "Precio de un contador ahora mismo, su nivel en el día y el precio de la próxima hora."
+      },
+      "timeout_seconds": 90,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "available",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Price known",
+            "fr": "Prix connu",
+            "de": "Preis bekannt",
+            "es": "Precio conocido"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (€/kWh)",
+            "fr": "Prix (€/kWh)",
+            "de": "Preis (€/kWh)",
+            "es": "Precio (€/kWh)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price (€/kWh)",
+            "fr": "Prix de l’heure suivante (€/kWh)",
+            "de": "Preis der nächsten Stunde (€/kWh)",
+            "es": "Precio de la próxima hora (€/kWh)"
+          }
+        },
+        {
+          "key": "dynamic",
+          "type": "boolean",
+          "label": {
+            "en": "Dynamic contract",
+            "fr": "Contrat dynamique",
+            "de": "Dynamischer Vertrag",
+            "es": "Contrato dinámico"
+          }
+        }
+      ]
+    },
+    {
+      "key": "find_cheapest_hours",
+      "label": {
+        "en": "Find the cheapest hours",
+        "fr": "Trouver les heures les moins chères",
+        "de": "Günstigste Stunden finden",
+        "es": "Buscar las horas más baratas"
+      },
+      "description": {
+        "en": "Cheapest block of consecutive hours ahead on a dynamic contract, to plan an appliance.",
+        "fr": "Créneau d’heures consécutives le moins cher à venir sur un contrat dynamique, pour planifier un appareil.",
+        "de": "Günstigster Block aufeinanderfolgender Stunden bei einem dynamischen Vertrag, um ein Gerät zu planen.",
+        "es": "Bloque de horas consecutivas más barato por venir en un contrato dinámico, para programar un aparato."
+      },
+      "timeout_seconds": 90,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
+          "required": true
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (hours)",
+            "fr": "Durée (heures)",
+            "de": "Dauer (Stunden)",
+            "es": "Duración (horas)"
+          },
+          "required": false,
+          "default": 2,
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Block found",
+            "fr": "Créneau trouvé",
+            "de": "Block gefunden",
+            "es": "Bloque encontrado"
+          }
+        },
+        {
+          "key": "start_time",
+          "type": "string",
+          "label": {
+            "en": "Start (HH:MM)",
+            "fr": "Début (HH:MM)",
+            "de": "Beginn (HH:MM)",
+            "es": "Inicio (HH:MM)"
+          }
+        },
+        {
+          "key": "end_time",
+          "type": "string",
+          "label": {
+            "en": "End (HH:MM)",
+            "fr": "Fin (HH:MM)",
+            "de": "Ende (HH:MM)",
+            "es": "Fin (HH:MM)"
+          }
+        },
+        {
+          "key": "start_date",
+          "type": "string",
+          "label": {
+            "en": "Start (ISO date)",
+            "fr": "Début (date ISO)",
+            "de": "Beginn (ISO-Datum)",
+            "es": "Inicio (fecha ISO)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price (€/kWh)",
+            "fr": "Prix moyen (€/kWh)",
+            "de": "Durchschnittspreis (€/kWh)",
+            "es": "Precio medio (€/kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "luminus_prices",
+      "label": {
+        "en": "Luminus prices",
+        "fr": "Prix Luminus",
+        "de": "Luminus-Preise",
+        "es": "Precios de Luminus"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current price, hourly chart of a dynamic contract, or the rates of a fixed/variable one.",
+        "fr": "Prix actuel, courbe horaire d’un contrat dynamique, ou tarifs d’un contrat fixe/variable.",
+        "de": "Aktueller Preis, Stundenkurve eines dynamischen Vertrags oder Tarife eines festen/variablen.",
+        "es": "Precio actual, curva horaria de un contrato dinámico o tarifas de uno fijo/variable."
+      },
+      "icon": "zap",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Meter", "fr": "Compteur", "de": "Zähler", "es": "Contador" },
+          "required": false
+        }
+      ],
+      "action_timeout_seconds": 90
     }
   ]
 }
