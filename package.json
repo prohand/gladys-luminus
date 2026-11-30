@@ -2,7 +2,7 @@
   "name": "gladys-luminus",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Luminus energy prices (dynamic hourly, fixed and variable contracts) in Gladys Assistant.",
   "type": "module",
   "main": "index.js",
   "scripts": {

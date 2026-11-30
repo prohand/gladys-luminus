@@ -1,12 +1,14 @@
 # Luminus
 
-Contrat dynamique (prix horaires) + contrats fixes/variables, consommation du compte
+The prices of the Belgian energy supplier [Luminus](https://www.luminus.be) in [Gladys Assistant](https://gladysassistant.com): hourly prices of a dynamic contract, rates of fixed and variable contracts (electricity and gas), read from the My Luminus customer area.
 
-_Intégration Luminus pour Gladys Assistant._
+_Les prix Luminus dans Gladys : contrat dynamique heure par heure, contrats fixes et variables._
 
-An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+Inspired by the Home Assistant integration [My Luminus - Pricing](https://github.com/VinzzB/my-luminus-pricing-ha-addon). Hourly market prices: [Energy-Charts](https://energy-charts.info) (Fraunhofer ISE, EPEX SPOT data, CC BY 4.0).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-luminus/issues).
+An external integration for Gladys, built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+
+> Unofficial: Luminus publishes no API, and this project is not affiliated with Luminus. Follow the progress in the [issues](https://github.com/prohand/gladys-luminus/issues).
 
 ## Install
 
